@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void main()
+int main()
 {
     unsigned n;
     int res = 1;
@@ -28,4 +28,6 @@ void main()
     }
 
     printf("%d\n", max_l);
+
+    return 0;
 }
