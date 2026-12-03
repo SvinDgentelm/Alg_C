@@ -19,7 +19,7 @@ int main(void)
         c = s;
     }
 
-    if ((a*b >= c*d) && (c <= sqrt(a*a + b*b)) && (b >= d))
+    if ((c <= a && d <= b) || (d <= b) && ((((a+b)/(c+d))*((a+b)/(c+d)) + ((a-b)/(c-d))*((a-b)/(c-d))) >= 2))
     {
         printf("%s", "YES");
     }
