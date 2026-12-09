@@ -3,9 +3,9 @@
 
 int main(void)
 {
-    int a,b,c,d;
-    scanf("%d%d%d%d", &a,&b,&c,&d);
-    int s;
+    double a,b,c,d;
+    scanf("%lf%lf%lf%lf", &a,&b,&c,&d);
+    double s;
     if (a < b) 
     {
         s = b;
@@ -19,12 +19,19 @@ int main(void)
         c = s;
     }
 
-    if ((c <= a && d <= b) || (d <= b) && ((((a+b)/(c+d))*((a+b)/(c+d)) + ((a-b)/(c-d))*((a-b)/(c-d))) >= 2))
+    if(a >= c && b >= d)
     {
         printf("%s", "YES");
+        return 0;
+    }
+    else if(a >= d && b >= c)
+    {
+        printf("%s", "YES");
+        return 0;
     }
     else
-    {
+    {   
         printf("%s", "NO");
+        return 0;
     }
 }
