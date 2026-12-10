@@ -4,6 +4,8 @@
 
 
 unsigned int mtr[20] = {1};
+int lp = 0;
+int rp = 0;
 
 int if_pw(int n)
 {
@@ -30,6 +32,9 @@ int gr(unsigned int num, unsigned int* mas, int l)
     int mn=-1, mx=-1;
     int step;
     int a = 0;
+    int olp = lp, orp = rp;
+
+    if (lp > 1000000 || rp > 100000000) return -1;
 
     if(if_pw(num)==1) 
     {
@@ -59,9 +64,13 @@ int gr(unsigned int num, unsigned int* mas, int l)
     {
         step = num - mn;
         mas[l] = mn;
+        if(lp<rp) lp+=mn;
+        else rp += mn; 
         l++;
         a = gr(step, mas, l);
         if(a != -1) return a;
+        lp = olp;
+        rp = orp;
         l--;
     }
 
@@ -69,9 +78,13 @@ int gr(unsigned int num, unsigned int* mas, int l)
     {
         step = mx - num;
         mas[l] = mx;
+        if(lp<rp) lp+=mx;
+        else rp += mx; 
         l++;
         a = gr(step, mas, l);
         if (a != -1) return a;
+        lp = olp;
+        rp = orp;
         l--;
     }
 
@@ -92,7 +105,12 @@ int main(void)
     }
 
     scanf("%u", &num);
-
-    printf("%d", gr(num, mas, 0));
+    if (num > 1000000)
+    {
+        printf("%d", -1);
+        return 0;
+    }
+    lp += num;
+    printf("%d\n", gr(num, mas, 0));
 
 }
