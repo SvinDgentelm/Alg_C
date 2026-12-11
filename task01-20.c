@@ -24,13 +24,20 @@ int main(void)
         printf("%s", "YES");
         return 0;
     }
-    else if(a >= d && b >= c)
+    else if (d >= b || (a*a + b*b) < (c*c + d*d))
+    {
+        printf("%s", "NO");
+        return 0;
+    }
+    
+    double min_a = (2*b*c*d + (c*c - d*d)*sqrt(c*c + d*d - b*b))/(c*c + d*d);
+    if (a >= min_a)
     {
         printf("%s", "YES");
         return 0;
     }
     else
-    {   
+    {
         printf("%s", "NO");
         return 0;
     }

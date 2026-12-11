@@ -4,9 +4,9 @@
 int main(void)
 {
     unsigned n;
-    int res = 1;
-    int max_l = 1;
-    signed int num, prev_num;
+    unsigned int res = 1;
+    unsigned int max_l = 1;
+    int num, prev_num;
     scanf("%d", &n);
     scanf("%d", &prev_num);
     for(int i = 0; i < n-1; i++)
