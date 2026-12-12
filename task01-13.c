@@ -27,8 +27,10 @@ double sn(double x, int n)
     double ans = 0;
 
     for(int i = 0; i < n; i++)
-    {
-        ans += power(-1,i) * power(x, 2*i+1)/fact(2*i+1);
+    {   
+        double d = power(x, 2*i+1)/fact(2*i+1);
+        ans += 2*(i%2)*d - power(x, 2*i+1)/fact(2*i+1);
+    
     }
     return ans;
 }
